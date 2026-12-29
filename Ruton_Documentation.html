@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Ruton Documentation</title>
+<style>
+:root{
+  --bg:#080808;--surface:#111111;--surface2:#171717;--text:#f4f4f4;
+  --muted:#a1a1aa;--line:#292929;--accent:#ff6a00;--accent-soft:rgba(255,106,0,.13);
+  --code:#0b0b0b;--shadow:0 16px 50px rgba(0,0,0,.22)
+}
+[data-theme="light"]{
+  --bg:#f5f5f5;--surface:#ffffff;--surface2:#f0f0f0;--text:#171717;
+  --muted:#66666f;--line:#dedede;--accent:#e85e00;--accent-soft:rgba(232,94,0,.10);
+  --code:#f6f6f6;--shadow:0 14px 40px rgba(0,0,0,.07)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.7;transition:background .25s,color .25s}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.4px}
+.brand-mark{width:37px;height:37px;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:23px;font-weight:900;transform:skew(-8deg);border-radius:8px}
+.brand-name{font-size:18px}.brand-name span{color:var(--accent)}
+.actions{display:flex;gap:9px;align-items:center}
+.action-btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:650;cursor:pointer}
+.action-btn:hover{border-color:var(--accent);color:var(--accent)}
+.hero{max-width:1180px;margin:0 auto;padding:68px 24px 38px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.dot{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 14px var(--accent)}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-3px;margin:15px 0 16px}
+h1 span{color:var(--accent)}
+.hero p{max-width:720px;color:var(--muted);font-size:18px;margin:0}
+.hero-rule{height:2px;width:86px;background:var(--accent);margin-top:30px}
+.layout{max-width:1180px;margin:0 auto;padding:12px 24px 90px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:38px}
+.sidebar{position:sticky;top:83px;align-self:start;max-height:calc(100vh - 105px);overflow:auto;padding:17px;background:var(--surface);border:1px solid var(--line);border-radius:15px}
+.sidebar-title{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin:0 0 12px}
+.sidebar a{display:block;color:var(--muted);font-size:13px;padding:7px 9px;border-radius:7px}
+.sidebar a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.content{min-width:0}
+section{padding:27px 0;border-bottom:1px solid var(--line)}
+h2{font-size:27px;line-height:1.25;letter-spacing:-.7px;margin:0 0 17px}
+h3{font-size:18px;margin:25px 0 9px}
+p{margin:10px 0;color:var(--text)}
+.lead{color:var(--muted)}
+ul,ol{padding-left:23px}
+li{padding:3px 0}
+strong{font-weight:750}
+.inline-code{font-family:Consolas,monospace;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:5px}
+.code-wrap{position:relative;margin:15px 0 20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--code)}
+.code-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.copy-btn{background:var(--surface2);border:1px solid var(--line);color:var(--text);padding:5px 9px;border-radius:7px;font-size:11px;cursor:pointer}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+pre{margin:0;padding:17px;overflow:auto;color:var(--text);font:13px/1.7 Consolas,Monaco,monospace;tab-size:4}
+code{font-family:Consolas,Monaco,monospace}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.5px;background:var(--accent-soft)}
+.note{padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);border-radius:9px;margin:17px 0;color:var(--muted)}
+.note strong{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.tile{padding:15px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.tile b{display:block;color:var(--accent);margin-bottom:5px}
+.footer{max-width:1180px;margin:auto;padding:24px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:15px}.sidebar{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.sidebar-title{grid-column:1/-1}.hero{padding-top:45px}}
+@media(max-width:520px){.top-inner{padding:11px 15px}.brand-name{font-size:15px}.action-btn{padding:8px 10px;font-size:12px}.hero{padding:45px 17px 28px}.layout{padding:8px 17px 60px}.sidebar{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}h2{font-size:24px}.footer{padding:20px 17px;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand"><div class="brand-mark">R</div><div class="brand-name">Ruton <span>Documentation</span></div></div>
+    <div class="actions"><button class="action-btn" id="themeToggle" type="button" aria-label="Переключить тему">☀ Светлая тема</button></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow"><span class="dot"></span> Официальное руководство · Версия 0.1</div>
+  <h1>Ruton <span>Documentation</span></h1>
+  <p>Документация языка программирования РУтон. Изучайте синтаксис, переменные, математические операции, библиотеки, устройство интерпретатора и создание первых программ.</p>
+  <div class="hero-rule"></div>
+</div>
+
+<div class="layout">
+<nav class="sidebar" aria-label="Содержание">
+  <div class="sidebar-title">Содержание</div>
+  <a href="#intro">1. Знакомство с РУтоном</a>
+  <a href="#install">2. Установка и запуск</a>
+  <a href="#first">3. Первая программа</a>
+  <a href="#variables">4. Переменные</a>
+  <a href="#math">5. Математические операции</a>
+  <a href="#strings">6. Строки и текст</a>
+  <a href="#logic">7. Сравнения и логика</a>
+  <a href="#collections">8. Списки и словари</a>
+  <a href="#libraries">9. Библиотеки</a>
+  <a href="#calculator">10. Калькулятор</a>
+  <a href="#interpreter">11. Устройство интерпретатора</a>
+  <a href="#studio">12. РУтон Studio</a>
+  <a href="#rules">13. Правила написания кода</a>
+  <a href="#errors">14. Ошибки</a>
+  <a href="#roadmap">15. Развитие языка</a>
+  <a href="#reference">Справочник команд</a>
+  <a href="#conclusion">Заключение</a>
+</nav>
+
+<main class="content">
+<section id="intro">
+<h2>1. Знакомство с РУтоном</h2>
+<p>РУтон — экспериментальный язык программирования с русским синтаксисом. Его идея — сделать основные конструкции программирования понятнее русскоязычным разработчикам. Вместо привычных английских ключевых слов используются русские команды.</p>
+<div class="code-wrap"><div class="code-head"><span>Пример</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести("Привет! Это РУтон!")
+
+пусть число = 25
+вывести(число)</code></pre></div>
+<p>РУтон разрабатывается на Python, но имеет собственные правила разбора и выполнения исходного кода. Это не просто замена английских слов русскими: лексер, парсер и runtime отвечают за обработку языка.</p>
+<h3>1.1. Для чего предназначен язык?</h3>
+<ul><li>Для изучения основ программирования.</li><li>Для математических и учебных программ.</li><li>Для небольших утилит и автоматизации.</li><li>Для работы с текстом, файлами и библиотеками.</li><li>Для создания более крупных проектов по мере развития языка.</li></ul>
+<h3>1.2. Расширение файлов</h3>
+<p>Исходные файлы РУтона используют расширение <span class="inline-code">.vln</span>.</p>
+<div class="code-wrap"><div class="code-head"><span>Имена файлов</span><button class="copy-btn">Копировать код</button></div><pre><code>первая_программа.vln
+калькулятор.vln
+мой_проект.vln</code></pre></div>
+</section>
+
+<section id="install">
+<h2>2. Установка и первый запуск</h2>
+<h3>2.1. Что понадобится?</h3>
+<ul><li>Компьютер с Windows, Linux или macOS.</li><li>Python версии 3.10 или новее.</li><li>Tkinter для графического интерфейса.</li><li>Файлы проекта РУтон Studio.</li></ul>
+<h3>2.2. Запуск проекта</h3>
+<p>Распакуйте проект, откройте его папку в терминале и запустите главный файл:</p>
+<div class="code-wrap"><div class="code-head"><span>Терминал</span><button class="copy-btn">Копировать код</button></div><pre><code>python main.py</code></pre></div>
+<p>Главный файл запускает графическую среду РУтон Studio. Если система не находит команду <span class="inline-code">python</span>, попробуйте команду <span class="inline-code">py main.py</span> в Windows.</p>
+<h3>2.3. Структура проекта</h3>
+<div class="code-wrap"><div class="code-head"><span>Структура папок</span><button class="copy-btn">Копировать код</button></div><pre><code>Ruton_Studio/
+├── main.py
+├── README.md
+├── requirements.txt
+├── examples/
+│   └── приветствие.vln
+└── ruton_studio/
+    ├── __init__.py
+    ├── app.py
+    └── interpreter/
+        ├── __init__.py
+        ├── lexer.py
+        ├── parser.py
+        ├── runtime.py
+        └── errors.py</code></pre></div>
+<ul><li><strong>main.py</strong> — точка запуска программы.</li><li><strong>app.py</strong> — графический интерфейс редактора.</li><li><strong>lexer.py</strong> — лексический анализ исходного кода.</li><li><strong>parser.py</strong> — синтаксический анализ и построение структуры команд.</li><li><strong>runtime.py</strong> — вычисление выражений и выполнение команд.</li><li><strong>errors.py</strong> — классы ошибок языка.</li><li><strong>examples/</strong> — примеры файлов .vln.</li></ul>
+</section>
+
+<section id="first">
+<h2>3. Первая программа</h2>
+<p>Создайте файл <span class="inline-code">приветствие.vln</span> и напишите:</p>
+<div class="code-wrap"><div class="code-head"><span>приветствие.vln</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести("Привет! Это РУтон!")</code></pre></div>
+<p>После запуска в консоли появится сообщение:</p>
+<div class="code-wrap"><div class="code-head"><span>Результат</span><button class="copy-btn">Копировать код</button></div><pre><code>Привет! Это РУтон!</code></pre></div>
+<h3>3.1. Разбор строки</h3>
+<ul><li><strong>вывести</strong> — команда отображения информации.</li><li><strong>(</strong> — открывает список аргументов.</li><li><strong>"Привет! Это РУтон!"</strong> — строковое значение в кавычках.</li><li><strong>)</strong> — закрывает вызов команды.</li></ul>
+<div class="note"><strong>Важно:</strong> команда <span class="inline-code">вывести</span> всегда записывается с круглыми скобками. Запись <span class="inline-code">вывести "Привет"</span> не соответствует синтаксису.</div>
+<h3>3.2. Вывод нескольких значений</h3>
+<div class="code-wrap"><div class="code-head"><span>Несколько аргументов</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести("Имя:", "Александр")
+вывести("Число:", 42)</code></pre></div>
+<p>Аргументы разделяются запятыми. Строки в кавычках — текст, значения без кавычек могут быть числами или переменными.</p>
+</section>
+
+<section id="variables">
+<h2>4. Переменные</h2>
+<p>Переменная — именованное место хранения значения. Для создания переменной используется ключевое слово <span class="inline-code">пусть</span>.</p>
+<div class="code-wrap"><div class="code-head"><span>Объявление переменной</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть имя = "Александр"
+пусть возраст = 15
+пусть цена = 19.99
+
+вывести(имя)
+вывести(возраст)
+вывести(цена)</code></pre></div>
+<h3>4.1. Из чего состоит объявление?</h3>
+<p>В строке <span class="inline-code">пусть город = "Москва"</span> слово <strong>пусть</strong> сообщает интерпретатору, что создаётся переменная; <strong>город</strong> — её имя; знак <strong>=</strong> присваивает значение; <strong>"Москва"</strong> — строковое значение.</p>
+<h3>4.2. Типы значений</h3>
+<div class="grid">
+<div class="tile"><b>Целое число</b><code>пусть число = 150</code></div>
+<div class="tile"><b>Дробное число</b><code>пусть цена = 19.99</code></div>
+<div class="tile"><b>Строка</b><code>пусть имя = "РУтон"</code></div>
+<div class="tile"><b>Логическое значение</b><code>пусть готово = истина</code></div>
+</div>
+<p>Также предусмотрены логические значения <span class="inline-code">истина</span> и <span class="inline-code">ложь</span>, а также пустое значение <span class="inline-code">ничего</span>, если оно поддерживается используемой сборкой runtime.</p>
+<h3>4.3. Изменение значения</h3>
+<div class="code-wrap"><div class="code-head"><span>Присваивание</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть число = 10
+вывести(число)
+
+число = 25
+вывести(число)</code></pre></div>
+<p>Первое присваивание создаёт переменную. Следующее присваивание меняет её значение. Вызов <span class="inline-code">вывести(число)</span> обращается к переменной, а <span class="inline-code">вывести("число")</span> выводит буквальный текст «число».</p>
+<h3>4.4. Имена переменных</h3>
+<p>Используйте понятные имена, начинающиеся с буквы или подчёркивания. Можно применять кириллицу, латиницу, цифры после первого символа и подчёркивания.</p>
+<div class="code-wrap"><div class="code-head"><span>Примеры</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть число1 = 10
+пусть число_два = 200
+пусть user_name = "Alex"
+пусть result2026 = 500</code></pre></div>
+</section>
+
+<section id="math">
+<h2>5. Математические операции</h2>
+<p>РУтон поддерживает основные арифметические операторы.</p>
+<table><thead><tr><th>Оператор</th><th>Операция</th><th>Пример</th><th>Результат</th></tr></thead><tbody>
+<tr><td><code>+</code></td><td>Сложение</td><td><code>10 + 5</code></td><td>15</td></tr>
+<tr><td><code>-</code></td><td>Вычитание</td><td><code>10 - 5</code></td><td>5</td></tr>
+<tr><td><code>*</code></td><td>Умножение</td><td><code>10 * 5</code></td><td>50</td></tr>
+<tr><td><code>/</code></td><td>Деление</td><td><code>10 / 5</code></td><td>2.0</td></tr>
+<tr><td><code>//</code></td><td>Целочисленное деление</td><td><code>17 // 5</code></td><td>3</td></tr>
+<tr><td><code>%</code></td><td>Остаток от деления</td><td><code>17 % 5</code></td><td>2</td></tr>
+<tr><td><code>**</code></td><td>Возведение в степень</td><td><code>2 ** 5</code></td><td>32</td></tr>
+</tbody></table>
+<h3>5.1. Пример вычислений</h3>
+<div class="code-wrap"><div class="code-head"><span>Математика</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть первое = 10
+пусть второе = 20
+
+пусть сумма = первое + второе
+пусть произведение = первое * второе
+
+вывести("Сумма:", сумма)
+вывести("Произведение:", произведение)</code></pre></div>
+<h3>5.2. Приоритет операций</h3>
+<p>Умножение и деление выполняются раньше сложения и вычитания. Скобки позволяют явно задать порядок вычислений.</p>
+<div class="code-wrap"><div class="code-head"><span>Приоритет</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести(2 + 3 * 4)      # 14
+вывести((2 + 3) * 4)    # 20</code></pre></div>
+<div class="note"><strong>Осторожно:</strong> деление на ноль вызывает ошибку. Проверяйте делитель перед вычислением.</div>
+</section>
+
+<section id="strings">
+<h2>6. Строки и текст</h2>
+<p>Строка — последовательность символов, заключённая в одинарные или двойные кавычки.</p>
+<div class="code-wrap"><div class="code-head"><span>Строки</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть сообщение = "Добро пожаловать в РУтон!"
+пусть автор = 'Разработчик'
+
+вывести(сообщение)
+вывести(автор)</code></pre></div>
+<h3>6.1. Соединение строк</h3>
+<p>Оператор <span class="inline-code">+</span> может объединять строки, если обе части являются строковыми значениями.</p>
+<div class="code-wrap"><div class="code-head"><span>Объединение</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть первая = "РУ"
+пусть вторая = "тон"
+пусть название = первая + вторая
+
+вывести(название)</code></pre></div>
+<h3>6.2. Комментарии</h3>
+<p>Символ <span class="inline-code">#</span> начинает комментарий. Комментарии предназначены для человека и не выполняются как команды.</p>
+<div class="code-wrap"><div class="code-head"><span>Комментарии</span><button class="copy-btn">Копировать код</button></div><pre><code># Сохраняем число
+пусть число = 100
+
+# Показываем результат
+вывести(число)</code></pre></div>
+</section>
+
+<section id="logic">
+<h2>7. Сравнения и логические операции</h2>
+<p>Операторы сравнения позволяют сопоставлять значения. Результат сравнения — логическое значение.</p>
+<table><thead><tr><th>Оператор</th><th>Значение</th></tr></thead><tbody>
+<tr><td><code>==</code></td><td>Равно</td></tr><tr><td><code>!=</code></td><td>Не равно</td></tr><tr><td><code>&gt;</code></td><td>Больше</td></tr><tr><td><code>&lt;</code></td><td>Меньше</td></tr><tr><td><code>&gt;=</code></td><td>Больше или равно</td></tr><tr><td><code>&lt;=</code></td><td>Меньше или равно</td></tr>
+</tbody></table>
+<div class="code-wrap"><div class="code-head"><span>Сравнения</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести(10 > 5)
+вывести(10 < 5)
+вывести(10 == 10)
+вывести(10 != 10)</code></pre></div>
+<p>Логические операторы: <span class="inline-code">и</span>, <span class="inline-code">или</span> и <span class="inline-code">не</span>.</p>
+<div class="code-wrap"><div class="code-head"><span>Логика</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести(истина и истина)
+вывести(истина или ложь)
+вывести(не истина)</code></pre></div>
+<div class="note"><strong>Примечание о версии:</strong> наличие операторов сравнения и логических выражений не означает, что в текущем интерпретаторе уже реализованы управляющие конструкции <code>если</code>, <code>иначе</code> или циклы. Их синтаксис появится в будущих версиях.</div>
+</section>
+
+<section id="collections">
+<h2>8. Списки и словари</h2>
+<h3>8.1. Списки</h3>
+<p>Список объединяет несколько значений в одном объекте. Элементы записываются в квадратных скобках и разделяются запятыми.</p>
+<div class="code-wrap"><div class="code-head"><span>Список</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть числа = [10, 20, 30, 40]
+вывести(числа)
+
+пусть данные = ["РУтон", 100, истина]
+вывести(данные)</code></pre></div>
+<h3>8.2. Словари</h3>
+<p>Словарь хранит пары «ключ — значение». Пары помещаются в фигурные скобки, ключ и значение разделяются двоеточием.</p>
+<div class="code-wrap"><div class="code-head"><span>Словарь</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть пользователь = {
+    "имя": "Александр",
+    "возраст": 15,
+    "город": "Казань"
+}
+
+вывести(пользователь)</code></pre></div>
+<div class="note"><strong>Ограничение:</strong> в базовой версии поддерживается создание списков и словарей. Полный набор операций с индексами, ключами и методами коллекций может отсутствовать.</div>
+</section>
+
+<section id="libraries">
+<h2>9. Система библиотек</h2>
+<p>Библиотеки предоставляют готовые функции. Для подключения используется русская команда <span class="inline-code">импортировать</span>.</p>
+<div class="code-wrap"><div class="code-head"><span>Импорт</span><button class="copy-btn">Копировать код</button></div><pre><code>импортировать math
+импортировать random
+импортировать json
+импортировать os
+импортировать математика
+импортировать случай
+импортировать файлы</code></pre></div>
+<h3>9.1. Библиотека «математика»</h3>
+<p>Встроенный математический модуль предоставляет выбранные математические операции. В текущей сборке могут быть доступны функции корня, округления, степени, синуса и косинуса, а также константа π.</p>
+<div class="code-wrap"><div class="code-head"><span>Математика</span><button class="copy-btn">Копировать код</button></div><pre><code>импортировать математика
+
+вывести(математика.корень(81))
+вывести(математика.степень(2, 4))
+вывести(математика.пи)</code></pre></div>
+<h3>9.2. Библиотека «случай»</h3>
+<p>Предназначена для генерации случайных значений и выбора элементов из последовательностей.</p>
+<div class="code-wrap"><div class="code-head"><span>Случайные значения</span><button class="copy-btn">Копировать код</button></div><pre><code>импортировать случай
+
+пусть число = случай.число(1, 100)
+вывести("Случайное число:", число)</code></pre></div>
+<h3>9.3. Библиотека «файлы»</h3>
+<p>Предназначена для чтения, записи и проверки существования файлов. Фактический набор функций определяется реализацией модуля в установленной сборке.</p>
+<div class="code-wrap"><div class="code-head"><span>Работа с файлами</span><button class="copy-btn">Копировать код</button></div><pre><code>импортировать файлы
+
+файлы.записать("заметка.txt", "Привет из РУтона!")
+пусть текст = файлы.прочитать("заметка.txt")
+вывести(текст)</code></pre></div>
+<h3>9.4. Англоязычные библиотеки</h3>
+<p>В проекте предусмотрены адаптеры для некоторых знакомых имён модулей Python. Например, <span class="inline-code">math</span>, <span class="inline-code">random</span>, <span class="inline-code">json</span> и <span class="inline-code">os</span>. Это не означает полной совместимости с оригинальными модулями Python: доступны только функции, явно предоставленные адаптером.</p>
+<div class="code-wrap"><div class="code-head"><span>Math и Random</span><button class="copy-btn">Копировать код</button></div><pre><code>импортировать math
+импортировать random
+
+вывести(math.sqrt(144))
+вывести(random.randint(1, 10))</code></pre></div>
+<div class="note"><strong>Безопасность:</strong> импортируйте только известные библиотеки. Не запускайте неизвестные файлы и не предоставляйте программам доступ к важным данным без необходимости.</div>
+</section>
+
+<section id="calculator">
+<h2>10. Создание калькулятора на РУтоне</h2>
+<p>Ниже — учебная программа, которая показывает базовые математические операции. В этой версии два исходных числа задаются в начале файла: пользовательский ввод пока не является частью базового синтаксиса.</p>
+<h3>10.1. Полный код калькулятора</h3>
+<div class="code-wrap"><div class="code-head"><span>калькулятор.vln</span><button class="copy-btn">Копировать код</button></div><pre><code># =====================================
+# КАЛЬКУЛЯТОР НА ЯЗЫКЕ РУТОН
+# Версия программы: 1.0
+# =====================================
+
+# Задаём два числа
+пусть первое = 144
+пусть второе = 12
+
+# Название программы
+вывести("================================")
+вывести("       КАЛЬКУЛЯТОР РУТОН")
+вывести("================================")
+
+# Показываем исходные числа
+вывести("Первое число:", первое)
+вывести("Второе число:", второе)
+
+# Сложение
+пусть сумма = первое + второе
+вывести(" ")
+вывести("СЛОЖЕНИЕ")
+вывести(первое, "+", второе, "=", сумма)
+
+# Вычитание
+пусть разность = первое - второе
+вывести(" ")
+вывести("ВЫЧИТАНИЕ")
+вывести(первое, "-", второе, "=", разность)
+
+# Умножение
+пусть произведение = первое * второе
+вывести(" ")
+вывести("УМНОЖЕНИЕ")
+вывести(первое, "*", второе, "=", произведение)
+
+# Деление
+пусть деление = первое / второе
+вывести(" ")
+вывести("ДЕЛЕНИЕ")
+вывести(первое, "/", второе, "=", деление)
+
+# Целочисленное деление
+пусть целое = первое // второе
+вывести(" ")
+вывести("ЦЕЛОЧИСЛЕННОЕ ДЕЛЕНИЕ")
+вывести(первое, "//", второе, "=", целое)
+
+# Остаток от деления
+пусть остаток = первое % второе
+вывести(" ")
+вывести("ОСТАТОК ОТ ДЕЛЕНИЯ")
+вывести(первое, "%", второе, "=", остаток)
+
+# Возведение в степень
+пусть степень = первое ** 2
+вывести(" ")
+вывести("ВОЗВЕДЕНИЕ В СТЕПЕНЬ")
+вывести(первое, "** 2 =", степень)
+
+# Подключаем математическую библиотеку
+импортировать математика
+
+# Вычисляем квадратный корень
+пусть корень = математика.корень(первое)
+вывести(" ")
+вывести("КВАДРАТНЫЙ КОРЕНЬ")
+вывести("Корень из", первое, "=", корень)
+
+# Завершение
+вывести(" ")
+вывести("================================")
+вывести("     РАСЧЁТ ЗАВЕРШЁН")
+вывести("================================")</code></pre></div>
+<h3>10.2. Объяснение по частям</h3>
+<p><strong>Строки 1–3:</strong> комментарии с названием и версией. Они не влияют на выполнение.</p>
+<p><strong>Строки 6–7:</strong> создают две переменные. В них хранятся значения 144 и 12.</p>
+<p><strong>Строки 10–12:</strong> выводят заголовок программы. Каждая команда <span class="inline-code">вывести()</span> передаёт строку в консоль.</p>
+<p><strong>Строки 15–16:</strong> отображают исходные числа. Имена переменных написаны без кавычек, поэтому выводятся их значения.</p>
+<p><strong>Строки 19–21:</strong> вычисляют сумму. Сначала выражение <span class="inline-code">первое + второе</span> вычисляется, затем результат сохраняется в переменную <span class="inline-code">сумма</span>.</p>
+<p><strong>Строки 24–26:</strong> вычитают второе число из первого и показывают разность.</p>
+<p><strong>Строки 29–31:</strong> умножают первое число на второе и сохраняют результат.</p>
+<p><strong>Строки 34–36:</strong> делят первое число на второе. Для этих значений результат равен 12.</p>
+<p><strong>Строки 39–41:</strong> выполняют целочисленное деление оператором <span class="inline-code">//</span>.</p>
+<p><strong>Строки 44–46:</strong> находят остаток от деления оператором <span class="inline-code">%</span>.</p>
+<p><strong>Строки 49–51:</strong> возводят первое число в квадрат с помощью оператора <span class="inline-code">**</span>.</p>
+<p><strong>Строка 54:</strong> подключает математическую библиотеку.</p>
+<p><strong>Строка 57:</strong> вызывает функцию квадратного корня.</p>
+<p><strong>Оставшиеся строки:</strong> показывают результат и сообщение о завершении расчёта.</p>
+<h3>10.3. Ожидаемый результат</h3>
+<div class="code-wrap"><div class="code-head"><span>Консоль</span><button class="copy-btn">Копировать код</button></div><pre><code>================================
+       КАЛЬКУЛЯТОР РУТОН
+================================
+Первое число: 144
+Второе число: 12
+
+СЛОЖЕНИЕ
+144 + 12 = 156
+
+ВЫЧИТАНИЕ
+144 - 12 = 132
+
+УМНОЖЕНИЕ
+144 * 12 = 1728
+
+ДЕЛЕНИЕ
+144 / 12 = 12.0
+
+ЦЕЛОЧИСЛЕННОЕ ДЕЛЕНИЕ
+144 // 12 = 12
+
+ОСТАТОК ОТ ДЕЛЕНИЯ
+144 % 12 = 0
+
+ВОЗВЕДЕНИЕ В СТЕПЕНЬ
+144 ** 2 = 20736
+
+КВАДРАТНЫЙ КОРЕНЬ
+Корень из 144 = 12.0
+
+================================
+     РАСЧЁТ ЗАВЕРШЁН
+================================</code></pre></div>
+</section>
+
+<section id="interpreter">
+<h2>11. Устройство интерпретатора</h2>
+<p>Интерпретатор обрабатывает программу последовательно. В архитектуре выделяются лексический анализ, синтаксический анализ, выполнение и обработка ошибок.</p>
+<div class="grid">
+<div class="tile"><b>1. Lexer</b>Разделяет исходный текст на токены.</div>
+<div class="tile"><b>2. Parser</b>Проверяет структуру команд и выражений.</div>
+<div class="tile"><b>3. Runtime</b>Вычисляет выражения и выполняет команды.</div>
+<div class="tile"><b>4. Errors</b>Формирует сообщения об ошибках.</div>
+</div>
+<h3>11.1. Лексер</h3>
+<p>Лексер расположен в <span class="inline-code">interpreter/lexer.py</span>. Он выделяет числа, строки, имена, операторы, пробелы и комментарии. Каждый токен может содержать тип, значение, номер строки и позицию в строке. Номер строки помогает указывать место ошибки.</p>
+<h3>11.2. Парсер</h3>
+<p>Парсер находится в <span class="inline-code">interpreter/parser.py</span>. Он получает токены и определяет, какие из них образуют команду объявления переменной, вывода, импорта или математическое выражение. Также он учитывает приоритет операторов.</p>
+<h3>11.3. Runtime</h3>
+<p>Runtime находится в <span class="inline-code">interpreter/runtime.py</span>. Он хранит значения переменных, вычисляет выражения, вызывает доступные функции и передаёт результат команде вывода.</p>
+<h3>11.4. Ошибки</h3>
+<p>Файл <span class="inline-code">interpreter/errors.py</span> содержит типы ошибок языка. Хорошее сообщение об ошибке должно указывать, что произошло, и по возможности показывать номер строки и способ исправления.</p>
+<h3>11.5. Почему не следует выполнять произвольный код через eval</h3>
+<p>Интерпретатору не следует без необходимости передавать исходный код пользователя напрямую в механизм исполнения Python. Собственный разбор выражений помогает контролировать доступные операции, функции и библиотеки.</p>
+</section>
+
+<section id="studio">
+<h2>12. Работа в РУтон Studio</h2>
+<p>РУтон Studio — графическая среда для создания, редактирования и запуска файлов .vln.</p>
+<h3>12.1. Основные области</h3>
+<ul><li><strong>Верхнее меню</strong> — команды управления файлами и настройками.</li><li><strong>Редактор</strong> — место для написания исходного кода.</li><li><strong>Вкладки</strong> — позволяют переключаться между открытыми файлами, если включена поддержка вкладок в сборке.</li><li><strong>Консоль</strong> — отображает вывод программы и сообщения.</li><li><strong>Панель запуска</strong> — запускает программу и показывает состояние выполнения.</li></ul>
+<h3>12.2. Файлы</h3>
+<p>Типичные команды файлового меню: New File — новый файл; Open File — открыть; Save — сохранить; Save As — сохранить под другим именем; Save All — сохранить все изменённые документы; Close File — закрыть текущий документ.</p>
+<h3>12.3. Настройки</h3>
+<p>В зависимости от версии редактора могут быть доступны выбор темы, размера шрифта и другие параметры оформления. Состав настроек следует сверять с конкретной сборкой программы.</p>
+<h3>12.4. Консоль</h3>
+<p>Консоль показывает результаты вызовов <span class="inline-code">вывести()</span>, ошибки и сообщения о запуске. Если программа завершилась с ошибкой, сначала проверьте указанную строку, имена переменных и правильность скобок.</p>
+</section>
+
+<section id="rules">
+<h2>13. Правила написания кода</h2>
+<h3>13.1. Вывод всегда со скобками</h3>
+<div class="code-wrap"><div class="code-head"><span>Правильно</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести("Привет")
+вывести(число)</code></pre></div>
+<h3>13.2. Отличайте текст от переменной</h3>
+<div class="code-wrap"><div class="code-head"><span>Разница</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть число = 50
+
+вывести(число)    # Выведет 50
+вывести("число")  # Выведет слово «число»</code></pre></div>
+<h3>13.3. Импортируйте библиотеки по правилам РУтона</h3>
+<div class="code-wrap"><div class="code-head"><span>Импорт</span><button class="copy-btn">Копировать код</button></div><pre><code>импортировать math
+импортировать математика</code></pre></div>
+<h3>13.4. Одна команда на строку</h3>
+<p>Для читаемости записывайте каждую самостоятельную команду с новой строки. Вложенные выражения и аргументы можно форматировать с переносами, если парсер конкретной версии это поддерживает.</p>
+</section>
+
+<section id="errors">
+<h2>14. Ошибки и их исправление</h2>
+<h3>14.1. Неизвестная переменная</h3>
+<div class="code-wrap"><div class="code-head"><span>Ошибка</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести(результат)</code></pre></div>
+<p>Если переменная не была объявлена, интерпретатор не сможет получить её значение. Сначала создайте её:</p>
+<div class="code-wrap"><div class="code-head"><span>Исправление</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть результат = 100
+вывести(результат)</code></pre></div>
+<h3>14.2. Пропущенная скобка</h3>
+<p>Каждую открывающую круглую скобку необходимо закрыть соответствующей закрывающей.</p>
+<div class="code-wrap"><div class="code-head"><span>Правильно</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести("Привет")</code></pre></div>
+<h3>14.3. Неизвестная библиотека</h3>
+<p>Если имя библиотеки не зарегистрировано в текущем runtime, импорт завершится ошибкой. Проверьте название и наличие адаптера в используемой версии.</p>
+<h3>14.4. Деление на ноль</h3>
+<div class="code-wrap"><div class="code-head"><span>Безопасный пример</span><button class="copy-btn">Копировать код</button></div><pre><code>пусть число = 100
+пусть делитель = 5
+вывести(число / делитель)</code></pre></div>
+<h3>14.5. Неправильный оператор степени</h3>
+<p>Для возведения в степень используется <span class="inline-code">**</span>, а не <span class="inline-code">^</span>.</p>
+<div class="code-wrap"><div class="code-head"><span>Правильно</span><button class="copy-btn">Копировать код</button></div><pre><code>вывести(10 ** 2)</code></pre></div>
+</section>
+
+<section id="roadmap">
+<h2>15. Возможности и развитие языка</h2>
+<h3>15.1. Базовые возможности</h3>
+<table><thead><tr><th>Возможность</th><th>Описание</th></tr></thead><tbody>
+<tr><td>Русский синтаксис</td><td>Команды языка записываются на русском.</td></tr>
+<tr><td>Вывод</td><td>Команда <code>вывести()</code>.</td></tr>
+<tr><td>Переменные</td><td>Объявление через <code>пусть</code>.</td></tr>
+<tr><td>Арифметика</td><td>Базовые математические операторы.</td></tr>
+<tr><td>Сравнения</td><td>Операторы равенства и порядка.</td></tr>
+<tr><td>Логика</td><td>Операторы <code>и</code>, <code>или</code>, <code>не</code>.</td></tr>
+<tr><td>Строки</td><td>Текстовые значения в кавычках.</td></tr>
+<tr><td>Коллекции</td><td>Базовые списки и словари.</td></tr>
+<tr><td>Импорт</td><td>Подключение зарегистрированных библиотек.</td></tr>
+<tr><td>Файлы .vln</td><td>Формат исходного кода.</td></tr>
+</tbody></table>
+<h3>15.2. Направления дальнейшей разработки</h3>
+<p>В следующих версиях могут появиться условия, циклы, пользовательские функции, ввод данных, расширенные коллекции, дополнительные библиотеки, улучшенная подсветка синтаксиса и более подробные сообщения об ошибках.</p>
+<div class="code-wrap"><div class="code-head"><span>Пример возможного будущего синтаксиса — пока не поддерживается</span><button class="copy-btn">Копировать код</button></div><pre><code>если число > 10:
+    вывести("Число больше десяти")
+иначе:
+    вывести("Число не больше десяти")
+
+повторить 5 раз:
+    вывести("РУтон")
+
+функция приветствие():
+    вывести("Привет из РУтона!")</code></pre></div>
+<p>Эти конструкции показаны как направление развития. Не вставляйте их в программу текущей версии, пока соответствующие возможности не будут реализованы в интерпретаторе.</p>
+</section>
+
+<section id="reference">
+<h2>Приложение. Краткий справочник</h2>
+<table><thead><tr><th>Команда / оператор</th><th>Назначение</th><th>Пример</th></tr></thead><tbody>
+<tr><td><code>вывести()</code></td><td>Вывод значения</td><td><code>вывести("Привет")</code></td></tr>
+<tr><td><code>пусть</code></td><td>Создание переменной</td><td><code>пусть x = 10</code></td></tr>
+<tr><td><code>=</code></td><td>Присваивание</td><td><code>x = 20</code></td></tr>
+<tr><td><code>импортировать</code></td><td>Импорт библиотеки</td><td><code>импортировать math</code></td></tr>
+<tr><td><code>истина</code></td><td>Логическая истина</td><td><code>пусть x = истина</code></td></tr>
+<tr><td><code>ложь</code></td><td>Логическая ложь</td><td><code>пусть x = ложь</code></td></tr>
+<tr><td><code>ничего</code></td><td>Пустое значение</td><td><code>пусть x = ничего</code></td></tr>
+<tr><td><code>#</code></td><td>Комментарий</td><td><code># Пояснение</code></td></tr>
+<tr><td><code>+</code>, <code>-</code></td><td>Сложение и вычитание</td><td><code>7 + 3</code></td></tr>
+<tr><td><code>*</code>, <code>/</code></td><td>Умножение и деление</td><td><code>7 * 3</code></td></tr>
+<tr><td><code>//</code>, <code>%</code></td><td>Целая часть и остаток</td><td><code>17 % 5</code></td></tr>
+<tr><td><code>**</code></td><td>Степень</td><td><code>2 ** 3</code></td></tr>
+<tr><td><code>==</code>, <code>!=</code></td><td>Равно / не равно</td><td><code>5 == 5</code></td></tr>
+<tr><td><code>&gt;</code>, <code>&lt;</code></td><td>Больше / меньше</td><td><code>8 > 3</code></td></tr>
+<tr><td><code>и</code>, <code>или</code>, <code>не</code></td><td>Логические операции</td><td><code>истина и ложь</code></td></tr>
+</tbody></table>
+</section>
+
+<section id="conclusion">
+<h2>Заключение</h2>
+<p>РУтон — проект собственного языка программирования, который развивается вокруг идеи понятного русского синтаксиса. В этом руководстве собраны основы написания программ, переменные, числа, строки, операции, библиотеки, устройство интерпретатора и пример калькулятора.</p>
+<p>При развитии языка важно сохранять последовательность синтаксиса, совместимость уже существующих программ, понятные сообщения об ошибках и честное описание того, что действительно реализовано.</p>
+<div class="note"><strong>Главный принцип РУтона:</strong> хороший код должен быть понятен не только компьютеру, но и человеку, который его читает.</div>
+<div style="padding:28px 0 8px">
+  <div class="eyebrow"><span class="dot"></span> Код. По-русски.</div>
+  <h2 style="font-size:38px;margin:12px 0 4px;color:var(--accent)">РУтон</h2>
+  <p class="lead">Ruton Documentation · Учебное руководство · Версия 0.1</p>
+</div>
+</section>
+</main>
+</div>
+
+<footer class="footer"><span>© 2026 Ruton Documentation</span><span>Создано для изучения языка РУтон</span></footer>
+<script>
+const root = document.documentElement;
+const themeButton = document.getElementById('themeToggle');
+function setTheme(theme){
+  root.setAttribute('data-theme', theme);
+  const light = theme === 'light';
+  themeButton.textContent = light ? '☾ Тёмная тема' : '☀ Светлая тема';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', light ? '#f5f5f5' : '#080808');
+  try { localStorage.setItem('ruton-docs-theme', theme); } catch(e) {}
+}
+let saved = 'dark';
+try { saved = localStorage.getItem('ruton-docs-theme') || 'dark'; } catch(e) {}
+setTheme(saved);
+themeButton.addEventListener('click', () => {
+  setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+});
+document.querySelectorAll('.copy-btn').forEach(button => {
+  button.addEventListener('click', async () => {
+    const code = button.closest('.code-wrap').querySelector('pre code').innerText;
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = 'Скопировано ✓';
+    } catch (e) {
+      const area = document.createElement('textarea');
+      area.value = code;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        button.textContent = 'Скопировано ✓';
+      } catch(err) {
+        button.textContent = 'Не удалось';
+      }
+      area.remove();
+    }
+    setTimeout(() => button.textContent = original, 1600);
+  });
+});
+</script>
+</body>
+</html>
